@@ -266,11 +266,84 @@
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
       background: var(--navy-dark);
     }
-    .hero-visual-card img {
+    .hero-slideshow {
+      position: relative;
       width: 100%;
-      height: 295px;
+      aspect-ratio: 16 / 9;
+      background: var(--navy-dark);
+      overflow: hidden;
+    }
+    .hero-slideshow img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       object-fit: cover;
       display: block;
+      transition: opacity 1.4s ease-in-out;
+    }
+    .hero-slideshow img.slide-2 {
+      opacity: 0;
+      animation: heroCrossfade 10s infinite;
+    }
+    @keyframes heroCrossfade {
+      0%, 42% { opacity: 0; }
+      50%, 92% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    /* BOX AUGURI NATALIZI CON CORNICE UFFICIALE */
+    .festive-frame-wrap {
+      max-width: 1180px;
+      margin: 26px auto 0;
+      padding: 0 20px;
+    }
+    .festive-frame-box {
+      position: relative;
+      background: var(--white);
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(28, 45, 68, 0.08);
+      padding: 46px 56px;
+      text-align: center;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .festive-frame-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      pointer-events: none;
+      mix-blend-mode: multiply;
+      z-index: 2;
+    }
+    .festive-frame-content {
+      position: relative;
+      z-index: 3;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .festive-frame-content .kicker {
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .festive-frame-content h2 {
+      font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .festive-frame-content p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    @media (max-width: 640px) {
+      .festive-frame-box { padding: 34px 26px; }
     }
     .hero-visual-caption {
       background: rgba(19, 31, 48, 0.94);
@@ -730,7 +803,10 @@
       </div>
 
       <div class="hero-visual-card">
-        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=85" alt="Dimora elegante e consulenza immobiliare Habita Sicilia">
+        <div class="hero-slideshow">
+          <img src="hero-1.jpg" alt="Habita Sicilia - Dimore e Dintorni Canicattì" class="slide-1">
+          <img src="hero-2.jpg" alt="Habita Sicilia - Consulenza Immobiliare in Sicilia" class="slide-2">
+        </div>
         <div class="hero-visual-caption">
           <div>
             <strong>Habita Sicilia</strong><br>
@@ -741,6 +817,18 @@
       </div>
     </div>
   </section>
+
+  <!-- AUGURI DI BUONE FESTE CON CORNICE UFFICIALE (Rimuovibile dopo le feste) -->
+  <div class="festive-frame-wrap">
+    <div class="festive-frame-box">
+      <img src="cornice-natale.png" alt="" class="festive-frame-overlay" aria-hidden="true">
+      <div class="festive-frame-content">
+        <span class="kicker">Habita Sicilia • Dimore &amp; Dintorni</span>
+        <h2>Serene Festività e un Felice Anno Nuovo</h2>
+        <p>Che il calore di casa accompagni voi e le vostre famiglie in questi giorni di festa. Siamo sempre operativi su appuntamento a Canicattì e in Sicilia per i vostri progetti immobiliari del nuovo anno.</p>
+      </div>
+    </div>
+  </div>
 
   <!-- PRIMA PARTE: CERCA OPPORTUNITÀ + IDENTITÀ & VISIONE -->
   <section class="section" style="padding-bottom: 24px;">
