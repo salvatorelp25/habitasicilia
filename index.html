@@ -740,7 +740,38 @@
       color: #9A958A;
     }
   </style>
-<style>#richiesta-stima{scroll-margin-top:120px}.card-photo{overflow:hidden}</style></head>
+<style>#richiesta-stima{scroll-margin-top:120px}.card-photo{overflow:hidden}
+    /* PULSANTE DISCRETO MUSICA NATALIZIA (Rimuovibile dopo le feste) */
+    .xmas-music-btn {
+      position: fixed;
+      bottom: 18px;
+      left: 18px;
+      z-index: 999;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(19, 31, 48, 0.92);
+      color: #D6B577;
+      border: 1.5px solid #C39C56;
+      border-radius: 30px;
+      padding: 8px 14px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      transition: all 0.2s ease;
+    }
+    .xmas-music-btn:hover {
+      background: #C39C56;
+      color: #131F30;
+      transform: translateY(-1px);
+    }
+    .xmas-music-btn.playing {
+      background: #C39C56;
+      color: #131F30;
+    }
+</style></head>
 <body>
 
   <!-- TOP BAR CON WHATSAPP, FACEBOOK E INSTAGRAM -->
@@ -1064,5 +1095,34 @@ function preparaStima(event,form){
   const message=['Richiesta di valutazione da Habita Sicilia','Nome: '+data.get('nome'),'Telefono: '+data.get('tel'),'Operazione: '+data.get('operazione'),'Dettagli: '+data.get('dettagli')].join('\n');
   window.open('https://wa.me/393292422874?text='+encodeURIComponent(message),'_blank','noopener');
 }
-</script></body>
+</script>
+  <!-- PULSANTE MUSICA NATALIZIA (Rimuovibile dopo le feste) -->
+  <audio id="xmasAudio" src="viacheslavstarostin-christmas-jazz-music-645419.mp3" loop preload="none"></audio>
+  <button type="button" id="xmasMusicBtn" class="xmas-music-btn" onclick="toggleXmasMusic()" aria-label="Attiva o metti in pausa la musica natalizia">
+    <span id="xmasMusicIcon">🎵</span>
+    <span id="xmasMusicLabel">Musica di Natale</span>
+  </button>
+
+<script>
+function toggleXmasMusic() {
+  const audio = document.getElementById('xmasAudio');
+  const btn = document.getElementById('xmasMusicBtn');
+  const icon = document.getElementById('xmasMusicIcon');
+  const label = document.getElementById('xmasMusicLabel');
+  if (audio.paused) {
+    audio.volume = 0.35;
+    audio.play().then(() => {
+      btn.classList.add('playing');
+      icon.textContent = '⏸';
+      label.textContent = 'Pausa musica';
+    }).catch(() => {});
+  } else {
+    audio.pause();
+    btn.classList.remove('playing');
+    icon.textContent = '🎵';
+    label.textContent = 'Musica di Natale';
+  }
+}
+</script>
+</body>
 </html>
