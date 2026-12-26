@@ -89,22 +89,22 @@ const HABITA_LISTINGS = [
   },
   {
     "ID": "HS-005",
-    "Titolo": "Locale Commerciale a Reddito di ~180 mq su Arteria ad Altissimo Passaggio",
-    "Zona": "Canicattì • Arteria Commerciale Primaria",
+    "Titolo": "Locale commerciale di circa 180 m² a Canicattì",
+    "Zona": "Canicattì",
     "Operazione": "Vendita",
     "Tipologia": "Commerciale",
     "Stato": "Attivo",
     "MetriQuadri": "180",
-    "Locali": "Open space + servizi",
-    "Piano": "Piano Terra Fronte Strada",
+    "Locali": "Open space e servizi",
+    "Piano": "Piano terra fronte strada",
     "ClasseEnergetica": "G",
-    "Descrizione": "Su arteria commerciale primaria ad altissimo passaggio veicolare e pedonale di Canicattì, proponiamo in vendita ampio locale commerciale al piano terra di circa 180 mq locato a primaria catena strutturata del settore alimentare con contratto lungo di 12 anni e canone annuo di € 16.800 (€ 1.400/mese).\n\nSoluzione ideale per investitori che cercano una rendita immediata, sicura e superiore ai titoli di Stato su un immobile commerciale di grande visibilità. Trattativa strettamente riservata.",
-    "PuntiForza": "Rendita annua di € 16.800 (€ 1.400/mese) • Rendimento lordo immediato del 6% • Contratto lungo di 12 anni con conduttore strutturato • Arteria primaria ad alta visibilità • Massima riservatezza.",
-    "Prezzo": "€ 280.000 poco trattabili",
+    "Descrizione": "Al piano terra, fronte strada, lungo una delle principali arterie commerciali di Canicattì. Il locale comprende un ampio spazio aperto e servizi.",
+    "PuntiForza": "Per informazioni sulle condizioni aggiornate e sulla documentazione, scrivi HS-005 in privato a Habita Sicilia.",
+    "Prezzo": "Su richiesta",
     "Galleria": [
-      "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 420'><defs><linearGradient id='g5' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%231C2D44'/><stop offset='100%' stop-color='%23131F30'/></linearGradient></defs><rect width='800' height='420' fill='url(%23g5)'/><rect x='36' y='36' width='728' height='348' rx='12' fill='none' stroke='%23C39C56' stroke-width='2' stroke-opacity='0.45'/><g stroke='%23C39C56' stroke-width='2.5' fill='none' transform='translate(330,115)'><rect x='15' y='30' width='110' height='110' rx='4'/><line x1='15' y1='65' x2='125' y2='65'/><rect x='35' y='85' width='30' height='55'/><rect x='78' y='85' width='30' height='35'/></g><text x='400' y='295' fill='%23F6F3EC' font-family='Georgia,serif' font-size='24' font-weight='bold' text-anchor='middle'>INVESTIMENTO A REDDITO • 6% LORDO</text><text x='400' y='326' fill='%23D6B577' font-family='Arial,sans-serif' font-size='14' letter-spacing='2' text-anchor='middle'>HABITA SICILIA • RIF. HS-005</text></svg>"
+      "logo-completo.png"
     ],
-    "FotoURL": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 420'><defs><linearGradient id='g5' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%231C2D44'/><stop offset='100%' stop-color='%23131F30'/></linearGradient></defs><rect width='800' height='420' fill='url(%23g5)'/><rect x='36' y='36' width='728' height='348' rx='12' fill='none' stroke='%23C39C56' stroke-width='2' stroke-opacity='0.45'/><g stroke='%23C39C56' stroke-width='2.5' fill='none' transform='translate(330,115)'><rect x='15' y='30' width='110' height='110' rx='4'/><line x1='15' y1='65' x2='125' y2='65'/><rect x='35' y='85' width='30' height='55'/><rect x='78' y='85' width='30' height='35'/></g><text x='400' y='295' fill='%23F6F3EC' font-family='Georgia,serif' font-size='24' font-weight='bold' text-anchor='middle'>INVESTIMENTO A REDDITO • 6% LORDO</text><text x='400' y='326' fill='%23D6B577' font-family='Arial,sans-serif' font-size='14' letter-spacing='2' text-anchor='middle'>HABITA SICILIA • RIF. HS-005</text></svg>"
+    "FotoURL": "logo-completo.png"
   },
   {
     "ID": "HS-001",
