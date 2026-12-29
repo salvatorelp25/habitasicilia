@@ -626,7 +626,14 @@
 
   <!-- CONTENUTO CATALOGO -->
   <main class="container">
-    <div class="filter-bar">
+    <nav id="hs-can-vendite" aria-label="Vendite per tipologia" style="margin:0 0 18px;padding:18px;border-left:3px solid #b9965a;background:#f8f6ef;color:#10293e">
+  <h2 style="margin:0 0 6px;font:600 24px/1.3 Georgia,serif;color:inherit">Cosa cerchi a Canicattì?</h2>
+  <p style="margin:0 0 12px;font:16px/1.5 system-ui;color:#374f5d">Confronta le abitazioni per zona e superficie. Per un ufficio o un locale commerciale controlla anche la categoria indicata nella scheda.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><a style="padding:10px 14px;font:600 16px/1.4 system-ui;background:white;border:1px solid #c8d6d1;color:#12534e;border-radius:6px;text-decoration:underline;text-underline-offset:3px" href="immobili.html?contratto=Vendita&amp;tipologia=Appartamento">Appartamenti</a>
+<a style="padding:10px 14px;font:600 16px/1.4 system-ui;background:white;border:1px solid #c8d6d1;color:#12534e;border-radius:6px;text-decoration:underline;text-underline-offset:3px" href="immobili.html?contratto=Vendita&amp;tipologia=Indipendente">Case indipendenti</a>
+<a style="padding:10px 14px;font:600 16px/1.4 system-ui;background:white;border:1px solid #c8d6d1;color:#12534e;border-radius:6px;text-decoration:underline;text-underline-offset:3px" href="immobili.html?contratto=Vendita&amp;tipologia=Commerciale">Uffici e locali</a></div>
+</nav>
+<div class="filter-bar">
       <select id="filterOperazione" class="filter-select" aria-label="Filtra per operazione">
         <option value="">Tutte le operazioni</option>
         <option value="Vendita">In Vendita</option>
@@ -661,7 +668,8 @@
       </div>
     </div>
 
-    <p id="nessuno" hidden>Nessuna corrispondenza. Prova a modificare i filtri o <a style="text-decoration:underline" href="contatti.html">lascia una richiesta</a>.</p><div id="catalogGrid" class="catalog-grid"><article class="listing-card" id="HS-003"><a class="listing-img" href="immobile-hs-003.html"><img loading="lazy" src="img/IMG_20261014_153725.jpg" alt="Ampio Appartamento Luminoso Tripla Esposizione con Pochi Condomini" style="width:100%;height:100%;display:block;object-fit:cover"><span class="listing-badge">Vendita · Appartamento</span><span class="listing-code">HS-003</span><span class="photo-count-pill">13 foto</span></a>
+    <div id="hs-can-esito" aria-live="polite" style="font:16px/1.55 system-ui;color:#113e43"></div>
+<p id="nessuno" hidden>Nessuna corrispondenza. Prova a modificare i filtri o <a style="text-decoration:underline" href="contatti.html">lascia una richiesta</a>.</p><div id="catalogGrid" class="catalog-grid"><article class="listing-card" id="HS-003"><a class="listing-img" href="immobile-hs-003.html"><img loading="lazy" src="img/IMG_20261014_153725.jpg" alt="Ampio Appartamento Luminoso Tripla Esposizione con Pochi Condomini" style="width:100%;height:100%;display:block;object-fit:cover"><span class="listing-badge">Vendita · Appartamento</span><span class="listing-code">HS-003</span><span class="photo-count-pill">13 foto</span></a>
   <div class="listing-body"><div class="listing-zone">Canicattì • Zona Centrale Servita (Adiacenze Corso Principale)</div><h2 class="listing-title"><a href="immobile-hs-003.html">Ampio Appartamento Luminoso Tripla Esposizione con Pochi Condomini</a></h2><div class="listing-specs"><span class="spec-tag">125 m²</span><span class="spec-tag">5 vani + doppi servizi</span><span class="spec-tag">APE G</span></div>
   <p class="listing-desc">In posizione centrale e servitissima a pochi passi dal corso principale, proponiamo in vendita un luminoso appartamento situato al 2° piano in un piccolo contesto…</p><div class="listing-footer"><span class="listing-price">€ 70.000 trattabili</span><div class="listing-actions"><a class="btn-detail" href="immobile-hs-003.html">Dettagli →</a></div></div></div></article>
 <article class="listing-card" id="HS-004"><a class="listing-img" href="immobile-hs-004.html"><img loading="lazy" src="hs004/WhatsApp Image 2026-11-19 at 20.31.56.jpeg" alt="Luminoso Appartamento 80 mq al Primo Piano in Zona Liceo Classico" style="width:100%;height:100%;display:block;object-fit:cover"><span class="listing-badge">Vendita · Appartamento</span><span class="listing-code">HS-004</span><span class="photo-count-pill">10 foto</span></a>
@@ -757,4 +765,78 @@ function oldLink(){
   if(HABITA_LISTINGS.some(r=>r.ID===id))location.replace('immobile-'+id.toLowerCase()+'.html');
 }
 window.addEventListener('hashchange',oldLink);oldLink();
-</script></body></html>
+</script><script id="hs-can-ricerca">
+(function(){
+  if(typeof HABITA_LISTINGS==='undefined'||typeof filterListings!=='function')return;
+  const byId=id=>document.getElementById(id);
+  const input=byId('filterKeyword'),note=byId('hs-can-esito');
+  const normal=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase().replace(/\s+/g,' ');
+  const topics=[["income","^(?:a )?(?:rendi(?:t[ae]?)?|reddit[oi])$"],["warehouse","^magazzin[oi]$"],["business","^(?:local[ei](?: commercial[ei])?|uffici e locali|commercial[ei])$"],["office","^(?:uffici[o]?|a\\s*\\/?\\s*10)$"],["flat","^appartament[oi]$"],["house","^(?:cas[ae] )?indipendent[ei]$"],["homes","^cas[ae]$"]];
+  function topic(q){
+    const key=normal(q).replace(/(?: in vendita)?(?: a)? canicatti$/,'').replace(/ in vendita$/,'')
+      .replace(/^(?:immobili|immobile|locali) (?:in vendita )?a (rendita|reddito)$/,'a $1');
+    for(const [name,pattern] of topics)if(new RegExp(pattern).test(key))return name;
+    if(/^hs[ -]?\d{3,7}$/.test(key))return key.replace(/^hs[ -]?/,'hs-');
+    return '';
+  }
+  function refine(){
+    note.replaceChildren();
+    const keyword=input.value,mode=topic(keyword);
+    if(!mode)return;
+    // Keep the native zone, type, budget, size and operation filters.
+    try{input.value='';filterListings()}finally{input.value=keyword}
+    const salesOnly=normal(keyword).includes('in vendita');
+    let count=0,requests=0;
+    const alternatives=[];
+    for(const item of HABITA_LISTINGS){
+      const row=byId(item.ID);
+      if(!row||row.hidden)continue;
+      if(salesOnly&&normal(item.Operazione)!=='vendita'){row.hidden=true;continue}
+      const title=normal(item.Titolo),type=normal(item.Tipologia);
+      const request=normal(item.Operazione)==='richiesta'||/^RIC-/i.test(item.ID);
+      const office=type==='ufficio'||/\buffici[o]?\b|\ba\s*\/\s*10\b/.test(title);
+      const warehouse=type==='magazzino'||/^magazzin[oi]\b/.test(title);
+      const business=office||type==='commerciale'||type==='locale commerciale'||/\blocal[ei] commercial[ei]\b/.test(title);
+      const body=title+' '+normal(item.Descrizione);
+      const lease=/\b(?:gia locat[oa]|attualmente locat[oa]|a reddito|a rendita)\b/.test(body)&&
+        !/\b(?:non (?:e |piu )?locat[oa]|liber[oa] da|cessat[oa]|vendut[oa])\b/.test(body);
+      let match=mode==='warehouse'?warehouse:mode==='office'?office:mode==='business'?business:
+        mode==='income'?lease&&normal(item.Operazione)==='vendita':
+        mode==='flat'?type==='appartamento':mode==='house'?type==='indipendente':
+        mode==='homes'?/^(appartamento|indipendente|villa|villetta)$/.test(type):normal(item.ID)===mode;
+      if(request){
+        const text=title+' '+normal(item.Descrizione);
+        match=mode==='warehouse'?/\bmagazzin[oi]\b/.test(text):mode==='income'?false:match;
+      }
+      row.hidden=!match;
+      if(match){if(request)requests++;else count++}
+      else if((mode==='warehouse'||mode==='income')&&business&&!request&&normal(item.Operazione)==='vendita'){
+        const link=row.querySelector('a[href]');
+        if(link)alternatives.push([item.ID,office?'Ufficio':'Locale commerciale',link.href]);
+      }
+    }
+    const showAlt=alternatives.length&&(mode==='income'||mode==='warehouse'&&!count);
+    const total=(count===1?'1 immobile':count+' immobili')+(requests?' · '+requests+(requests===1?' richiesta di ricerca':' richieste di ricerca'):'');
+    byId('resultsCount').textContent=total+(showAlt?' · '+alternatives.length+(alternatives.length===1?' alternativa':' alternative'):'');
+    byId('nessuno').hidden=!!(count+requests+showAlt);
+    if(showAlt){
+      const box=document.createElement('div');
+      box.style.cssText='padding:14px 18px;margin:12px 0 20px;background:#edf5f2;border-left:3px solid #24695f';
+      const title=document.createElement('strong');
+      title.textContent=mode==='warehouse'?'Nessun magazzino tra gli immobili filtrati. Alternative con destinazione diversa':'Altri locali da valutare separatamente';
+      box.append(title);
+      for(const [id,label,href] of alternatives){
+        const a=document.createElement('a');
+        a.href=href;a.textContent=label+' · '+id;
+        a.style.cssText='display:block;width:fit-content;color:#12534e;text-decoration:underline;padding:7px 0';
+        box.append(a);
+      }
+      note.append(box);
+    }
+  }
+  for(const id of ['filterOperazione','filterTipologia','filterZona','filterKeyword','maxEuro','minMq'])byId(id).addEventListener('input',refine);
+  byId('resetFilters').addEventListener('click',()=>note.replaceChildren());
+  refine();
+})();
+</script>
+</body></html>
