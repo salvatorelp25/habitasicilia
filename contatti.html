@@ -49,8 +49,11 @@
     footer { background: var(--navy-dark); color: var(--ivory-dark); padding: 42px 0 24px; border-top: 3px solid var(--gold); text-align: center; font-size: 0.84rem; }
     @media (max-width: 960px) { .nav-menu { display: none; } }
   </style>
-<link rel="canonical" href="https://habitasicilia.it/contatti.html"></head>
-<body>
+<link rel="canonical" href="https://habitasicilia.it/contatti.html"><meta property="og:url" content="https://habitasicilia.it/contatti.html"><meta property="og:type" content="website"><meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Contatti e Privacy | Habita Sicilia – Salvatore La Porta"><meta property="og:description" content="Contatta Salvatore La Porta – Habita Sicilia a Canicattì (AG). Telefono, WhatsApp, email info@habitasicilia.it e informativa sul trattamento dei dati personali."><meta property="og:image" content="https://habitasicilia.it/logo-completo.png">
+<link rel="stylesheet" href="percorsi.css"><script defer src="percorsi.js"></script>
+</head>
+<body class="hs-contatti"><a class="hs-salta" href="#hs-contenuto">Vai al contenuto</a>
   <div class="topbar">
     <div class="container">
       <span>Operativi a <strong>Canicattì (AG) e in Sicilia</strong> • Esperienza immobiliare dal <strong>2008</strong><br><b data-hs-firma="1">Habita Sicilia – Dimore &amp; Dintorni • Salvatore La Porta • Canicattì (AG)</b></span>
@@ -76,10 +79,11 @@
         <li><a href="servizi.html">Servizi &amp; Metodo</a></li>
         <li><a href="international.html">International Buyers</a></li>
         <li><a href="contatti.html" class="active">Contatti</a></li>
-        <li><a href="https://wa.me/393292422874?text=Buongiorno%20Salvatore" target="_blank" class="btn-gold">WhatsApp</a></li>
+        <li><a href="https://wa.me/393292422874?text=Buongiorno%20Salvatore" target="_blank" rel="noopener noreferrer" class="btn-gold">WhatsApp</a></li>
       </ul>
     </div>
   </header>
+  <div id="hs-contenuto" tabindex="-1"></div>
 
   <section class="banner">
     <div class="container">
@@ -109,25 +113,26 @@
         </div>
 
         <div class="form-card">
-          <h2 class="serif" style="color: var(--navy); margin-bottom: 14px;">Invia un Messaggio Rapido</h2>
+          <h2 class="serif" style="color: var(--navy); margin-bottom: 14px;">Contatta Salvatore</h2><p class="hs-appoggio">Il modulo apre una bozza su WhatsApp. Rileggila e decidi se inviarla. <a href="#privacy">Privacy</a></p>
           <form onsubmit="inviaContatto(event)">
             <div class="form-group">
               <label for="c-nome">Nome e Cognome *</label>
-              <input type="text" id="c-nome" required placeholder="Il tuo nome" />
+              <input type="text" id="c-nome" maxlength="80" autocomplete="name" required placeholder="Il tuo nome" />
             </div>
             <div class="form-group">
               <label for="c-tel">Telefono *</label>
-              <input type="tel" id="c-tel" required placeholder="Il tuo recapito" />
+              <input type="tel" id="c-tel" maxlength="24" autocomplete="tel" required placeholder="Il tuo recapito" />
             </div>
             <div class="form-group">
               <label for="c-msg">Messaggio *</label>
-              <textarea id="c-msg" rows="4" required placeholder="Scrivi qui la tua richiesta..."></textarea>
+              <textarea id="c-msg" maxlength="600" rows="4" required placeholder="Scrivi qui la tua richiesta..."></textarea>
             </div>
-            <button type="submit" class="btn-gold" style="width:100%;">Invia su WhatsApp a Salvatore</button>
+            <button type="submit" class="btn-gold" style="width:100%;">Prepara WhatsApp</button>
           </form>
         </div>
       </div>
 
+      <div class="hs-scelta"><div><a href="appartamenti-in-vendita-canicatti.html">Cerco un appartamento</a><a href="valutazione-immobiliare-canicatti.html">Voglio vendere casa</a><a href="vendere-casa-ereditata-canicatti.html">Devo vendere una casa ereditata</a></div></div>
       <div class="privacy-box" id="privacy">
         <h3 style="color: var(--navy); margin-bottom: 8px;">Informativa Privacy (Art. 13 Reg. UE 2016/679 - GDPR)</h3>
         <p>
@@ -150,8 +155,8 @@
       const nome = document.getElementById('c-nome').value;
       const tel = document.getElementById('c-tel').value;
       const msg = document.getElementById('c-msg').value;
-      const testo = `Buongiorno Salvatore, ti scrivo dalla pagina Contatti di habitasicilia.it.%0A*Nome:* ${encodeURIComponent(nome)}%0A*Telefono:* ${encodeURIComponent(tel)}%0A*Messaggio:* ${encodeURIComponent(msg)}`;
-      window.open(`https://wa.me/393292422874?text=${testo}`, '_blank');
+      const testo = `Habita%20Sicilia%20%C2%B7%20Agenzia%0ABuongiorno Salvatore, ti scrivo dalla pagina Contatti di habitasicilia.it.%0A*Nome:* ${encodeURIComponent(nome)}%0A*Telefono:* ${encodeURIComponent(tel)}%0A*Messaggio:* ${encodeURIComponent(msg)}`;
+      window.location.assign('https://wa.me/393292422874?text='+testo);
     }
   </script>
 </body>

@@ -1,0 +1,145 @@
+/* Habita Sicilia • percorsi per chi compra e chi vende */
+:where(.hs-editoriale,.hs-percorso,.hs-scelta,.hs-richiesta){--blu:#142b43;--verde:#0d584f;--oro:#dfbe83;--grigio:#44596b;--carta:#f7f5ef;--bordo:#d5dedf;font:400 1rem/1.6 system-ui,sans-serif;color:var(--blu);overflow-wrap:anywhere}
+:where(.hs-editoriale,.hs-percorso,.hs-scelta,.hs-richiesta) *{box-sizing:border-box}
+:where(.hs-editoriale,.hs-percorso,.hs-scelta,.hs-richiesta) a,.hs-appoggio a{color:var(--verde,#0d584f);text-decoration:underline;text-underline-offset:.2em;font-weight:650}
+:where(.hs-editoriale,.hs-percorso,.hs-scelta,.hs-richiesta) a:hover{color:#69420a}
+:focus-visible{outline:3px solid #d88a21!important;outline-offset:4px}
+[hidden]{display:none!important}
+.hs-salta{position:absolute;left:8px;top:-180px;z-index:2000;padding:12px;background:white;color:#142b43}
+.hs-salta:focus{top:8px}
+.hs-editoriale{background:white;margin:0}
+.hs-editoriale header{background:#142b43;color:white;border-bottom:3px solid #c69e5d}
+.hs-editoriale header>div,.hs-editoriale main,.hs-editoriale footer>div{max-width:71rem;margin:auto;padding-inline:clamp(1rem,5vw,3rem)}
+.hs-editoriale header>div,.hs-editoriale footer>div,.hs-editoriale nav{display:flex;align-items:center;justify-content:space-between;gap:12px 26px;flex-wrap:wrap}
+.hs-editoriale header>div,.hs-editoriale footer>div{padding-block:1.2rem}
+.hs-editoriale header a,.hs-editoriale footer a,.hs-editoriale header a:hover,.hs-editoriale footer a:hover{color:white}
+.hs-editoriale .hs-brand{display:flex;align-items:center;gap:13px;font:700 1.15rem/1.3 Georgia,serif;letter-spacing:.04em;text-decoration:none}
+.hs-brand img{border-radius:5px}
+.hs-brand small{display:block;color:#ecd099;font:500 .8rem/1.5 system-ui,sans-serif;letter-spacing:.045em}
+.hs-editoriale .hs-brand:hover{color:#ecd099}
+.hs-editoriale .hs-traccia{font-size:.92rem;margin:1.45rem 0 2.45rem;color:var(--grigio)}
+.hs-editoriale h1,.hs-editoriale h2,.hs-editoriale h3,.hs-percorso h2{color:#142b43;text-wrap:balance;font-family:Georgia,serif;line-height:1.13}
+.hs-editoriale h1{font-size:clamp(2.2rem,4.65vw,3.8rem);letter-spacing:-.033em;margin:.4rem 0 1.2rem;max-width:24ch}
+.hs-editoriale h2,.hs-percorso h2{font-size:clamp(1.46rem,3vw,2rem);margin:.1rem 0 .85rem}
+.hs-editoriale h3{font-size:1.35rem;margin:1rem 0 .5rem}
+.hs-editoriale p{max-width:67ch;margin:.4rem 0 1rem}
+.hs-editoriale .hs-lead{font-size:1.14rem;color:#354c61;max-width:60ch}
+.hs-editoriale .hs-occhiello,.hs-percorso .hs-occhiello{color:#85581a;letter-spacing:.1em;font-size:.81rem;text-transform:uppercase;font-weight:750;margin:0 0 .7rem}
+.hs-editoriale main>section{margin-block:2.2rem}
+.hs-editoriale .hs-griglia{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:1.35rem}
+.hs-editoriale .hs-immobile{border-bottom:1px solid #9faeb2;padding-bottom:1rem}
+.hs-editoriale .hs-immobile img{width:100%;height:auto;aspect-ratio:16/10;display:block;object-fit:cover;border-radius:4px}
+.hs-editoriale .hs-immobile p{margin-bottom:.65rem}
+.hs-editoriale .hs-immobile .hs-rif{color:#795019;font-size:.91rem;letter-spacing:.05em;margin-top:.85rem;font-weight:700}
+.hs-editoriale .hs-immobile h3{margin-top:0}
+.hs-editoriale .hs-azioni,.hs-richiesta .hs-azioni,.hs-percorso .hs-azioni{display:flex;gap:.45rem 1rem;align-items:center;flex-wrap:wrap}
+.hs-azioni>a,.hs-editoriale nav a{display:inline-flex;align-items:center;min-height:44px}
+.hs-azioni a.hs-primo,.hs-richiesta button{font:650 1rem/1.45 system-ui,sans-serif;color:white;background:#0d584f;display:inline-flex;min-height:46px;align-items:center;justify-content:center;text-decoration:none;padding:.76rem 1rem;border:none;border-radius:5px;cursor:pointer;text-align:center}
+.hs-azioni a.hs-primo:hover,.hs-richiesta button:hover{background:#123a38;color:white}
+.hs-percorso,.hs-richiesta{background:#f3f6f5;padding:clamp(1.1rem,3vw,2.1rem);border-left:4px solid #bc9552;max-width:66rem;margin:1.7rem auto}
+.hs-percorso>p,.hs-richiesta>p{margin:.5rem 0 1rem}
+.hs-percorso .hs-azioni a:not(.hs-primo){color:#0d584f;text-decoration:underline}
+.hs-richiesta label{display:block;font-weight:650;min-width:0}
+.hs-richiesta select,.hs-richiesta input{display:block;min-width:0;width:100%;max-width:100%;color:#142b43;background:white;padding:.75rem;border-radius:4px;border:1px solid #889e9e;font:inherit;font-weight:400;margin:.35rem 0 .8rem}
+.hs-richiesta output{font-size:1rem;display:block;white-space:pre-line;background:white;padding:1rem;margin:.5rem 0 1rem;line-height:1.55;border-radius:4px}
+.hs-richiesta .hs-aide,.hs-editoriale .hs-fonte{font-size:.93rem;color:#375266}
+.hs-editoriale .hs-fonte{padding-top:1rem;border-top:1px solid var(--bordo)}
+.hs-editoriale .hs-linea{display:grid;grid-template-columns:1fr 1.6fr;gap:1rem 2rem;border-top:1px solid var(--bordo);padding:1.2rem 0}
+.hs-editoriale .hs-linea h3,.hs-editoriale .hs-linea p{margin:0}
+.hs-editoriale footer{background:#142b43;color:white;margin-top:3rem}
+.hs-editoriale .hs-print{margin:1rem 0 0;text-decoration:underline;color:var(--verde);font:inherit;border:none;background:transparent;cursor:pointer}
+.hs-scelta{background:white;border-bottom:1px solid #d9e3e1}
+.hs-scelta>div{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;align-items:center;margin:auto;max-width:1180px;padding:.7rem 20px}
+.hs-scelta a{display:inline-flex;align-items:center;min-height:44px}
+.hs-scelta b{color:#76501a}
+.hs-catalogo .hs-scelta{margin-bottom:1rem}
+.hs-catalogo .hs-scelta>div{padding:.3rem 0}
+.hs-catalogo .hs-scelta a,.hs-scelta a{font-size:1rem}
+#nessuno{margin:0 auto 1.5rem;padding:1.2rem;background:#fff;border-left:4px solid #bc9552;color:#142b43;font:1rem/1.55 system-ui}
+#nessuno a,.hs-appoggio a{color:#0c574f}
+.hs-appoggio{font:1rem/1.5 system-ui;color:#30465a;margin-top:1rem}
+.hs-home :where(.hero-actions,.valuation-buttons) a,.hs-home form button,.hs-contatti form button{font-size:1rem;min-height:44px}
+.hs-home .hero-tag{font-size:.82rem}
+.hs-home .hero h1 em{font-style:normal}
+.hs-home .hero p{font-size:1.04rem}
+.hs-home .hero-actions .btn-outline{color:#ffebc5}
+.hs-home [id],.hs-catalogo [id],.hs-servizi [id],.hs-contatti [id]{scroll-margin-top:9rem}
+.hs-home .footer a,.hs-catalogo .footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+:is(.hs-home,.hs-catalogo,.hs-servizi,.hs-contatti) header :is(nav,.nav-menu) a{font-size:.93rem}
+:is(.hs-home,.hs-catalogo,.hs-servizi,.hs-contatti) :is(select,textarea,input){font-size:1rem;max-width:100%;min-width:0}
+:is(.hs-home,.hs-catalogo,.hs-servizi,.hs-contatti) :is(.nav-container,.brand,.navbar,form,.topbar-links,.topbar-inner){min-width:0;max-width:100%;flex-wrap:wrap}
+:is(.hs-home,.hs-catalogo,.hs-servizi,.hs-contatti) :is(.nav-container,.navbar){max-width:1180px}
+@media(max-width:1060px){
+ :is(.hs-home,.hs-catalogo,.hs-servizi,.hs-contatti) header{position:static}
+ :is(.hs-home,.hs-catalogo,.hs-servizi,.hs-contatti) header :is(nav,.nav-menu){display:flex;flex-wrap:wrap;gap:.2rem 1rem}
+ :is(.hs-home,.hs-catalogo,.hs-servizi,.hs-contatti) header :is(nav,.nav-menu) a{display:inline-flex;align-items:center;min-height:40px}
+ :is(.hs-home,.hs-catalogo,.hs-servizi,.hs-contatti) [id]{scroll-margin-top:1rem}
+}
+@media(max-width:650px){
+ .hs-editoriale .hs-linea{grid-template-columns:1fr;gap:.6rem}
+ .hs-editoriale .hs-traccia{margin-bottom:1.6rem}
+ .hs-editoriale header>div{gap:.45rem}
+ .hs-editoriale nav{gap:1.25rem}
+ .hs-editoriale .hs-griglia{gap:1rem}
+ .hs-azioni a.hs-primo,.hs-home .hero-actions a{width:100%;text-align:center;justify-content:center}
+ :is(.hs-home,.hs-catalogo,.hs-servizi,.hs-contatti) header :is(.brand,.nav-container,.navbar){flex-wrap:nowrap}
+ :is(.hs-home,.hs-catalogo,.hs-servizi,.hs-contatti) header :is(.nav-container,.navbar){display:flex;align-items:flex-start;flex-direction:column;gap:.6rem}
+ :is(.hs-home,.hs-catalogo,.hs-servizi,.hs-contatti) header :is(nav,.nav-menu){display:grid;grid-template-columns:1fr 1fr;width:100%;gap:3px 9px}
+ :is(.hs-home,.hs-catalogo,.hs-servizi,.hs-contatti) header :is(nav,.nav-menu) a{display:flex;font-size:.9rem;justify-content:center;text-align:center;padding:5px}
+ :is(.hs-home,.hs-catalogo,.hs-servizi,.hs-contatti) :is(.topbar,.brand,.hero-inner,.section-header,.form-card){overflow-wrap:anywhere}
+ .hs-home .hero{padding-block:1.6rem}
+ .hs-home .hero-inner,.hs-home .valuation-inner,.hs-home .identity-top-grid,.hs-home .cards-grid,.hs-catalogo .catalog-grid,.hs-servizi .services-grid{grid-template-columns:minmax(0,1fr)}
+ .hs-home .hero-visual-card{max-width:100%}
+ .hs-home .hero-visual-caption{flex-wrap:wrap;gap:.45rem}
+ .hs-home .section-header{align-items:flex-start;flex-direction:column}
+ .hs-home .section-title,.hs-catalogo .page-banner h1{font-size:1.85rem}
+ .hs-home .hero h1{font-size:clamp(2rem,9vw,2.7rem)}
+ .hs-home .btn-gold,.hs-home .btn-outline{white-space:normal}
+}
+@media(prefers-reduced-motion:reduce){.hs-home *{animation:none!important;transition:none!important}.hs-home .hero-slideshow img.slide-2{display:none}}
+@media print{.hs-editoriale header,.hs-editoriale nav,.hs-editoriale .hs-traccia,.hs-azioni,.hs-print,.hs-richiesta select,.hs-richiesta label,.hs-richiesta .hs-aide,.hs-scelta{display:none!important}.hs-editoriale footer{color:#111;background:white}.hs-editoriale footer a{color:#111}.hs-editoriale .hs-linea,.hs-immobile{break-inside:avoid}.hs-editoriale main,.hs-richiesta{padding:0}.hs-richiesta{background:white;border:none}}
+.hs-menu-toggle{display:none}
+@media(max-width:850px){
+ :is(.hs-home,.hs-catalogo,.hs-servizi,.hs-contatti) .topbar :is(.topbar-inner,.container)>span{display:none}
+ :is(.hs-home,.hs-catalogo,.hs-servizi,.hs-contatti) .topbar :is(.topbar-inner,.topbar-links,.container){justify-content:center;gap:6px 12px}
+ :is(.hs-home,.hs-catalogo,.hs-servizi,.hs-contatti) header :is(.nav-container,.navbar):has(.hs-menu-toggle){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.45rem;align-items:center}
+ :is(.hs-home,.hs-catalogo,.hs-servizi,.hs-contatti) header :is(.brand){gap:.5rem;flex-wrap:nowrap}
+ :is(.hs-home,.hs-catalogo,.hs-servizi,.hs-contatti) header :is(.brand-logo-img,.monogram){width:40px;height:40px;flex-shrink:0}
+ :is(.hs-home,.hs-catalogo,.hs-servizi,.hs-contatti) header :is(nav,.nav-menu){grid-column:1/-1}
+ :is(.hs-home,.hs-catalogo,.hs-servizi,.hs-contatti) header :is(.brand-title,.brand-text strong){font-size:clamp(.94rem,4vw,1.08rem)}
+ :is(.hs-home,.hs-catalogo,.hs-servizi,.hs-contatti) header :is(.brand-sub,.brand-text span){font-size:.68rem;letter-spacing:0;text-transform:none}
+ .hs-menu-toggle{display:block;color:white;background:transparent;border:1px solid #d5b77a;border-radius:4px;padding:.5rem .7rem;min-height:44px;font:600 .94rem system-ui;cursor:pointer}
+ header .hs-menu-toggle[aria-expanded=false]+:is(nav,.nav-menu){display:none!important}
+ .hs-contatti .contact-grid{grid-template-columns:minmax(0,1fr)}
+ .hs-contatti :is(.info-card,.form-card){padding:1.15rem;overflow-wrap:anywhere}
+ .hs-servizi .topbar-right{flex-wrap:wrap;gap:8px;justify-content:center}
+ .hs-editoriale header nav{font-size:.92rem;gap:0 .9rem;width:100%;justify-content:flex-start}
+ .hs-editoriale header>div{padding-block:.8rem .35rem}
+ .hs-editoriale main .hs-traccia{margin-block:1.2rem}
+}
+@media(max-width:520px){
+ :is(.hs-home,.hs-catalogo) .topbar-links>a[href^="mailto:"]{display:none}
+ .hs-home .hero-tag{font-size:.76rem;letter-spacing:.03em}
+ .hs-home .hero h1{font-size:clamp(2rem,8vw,2.4rem)}
+ .hs-home .hero-visual-card{margin-top:-.6rem}
+ .hs-home .hero-visual-caption{font-size:.9rem}
+ .hs-home .hero-visual-caption>span{display:none}
+ .hs-home .hero-actions a{text-align:center}
+ .hs-editoriale header nav{font-size:.89rem;gap:0 .85rem}
+ .hs-home .xmas-music-btn{max-width:48px;overflow:hidden;padding:.6rem;justify-content:center}
+ .hs-home #xmasMusicLabel{display:none}
+ .hs-editoriale .hs-brand{font-size:1.05rem}
+ .hs-editoriale .hs-occhiello{display:none}
+}
+@media(min-width:880px){
+ .hs-editoriale h1{max-width:29ch;font-size:clamp(2.6rem,4vw,3.55rem)}
+ .hs-editoriale .hs-lead{max-width:75ch}
+ .hs-editoriale .hs-traccia{margin-bottom:1.75rem}
+ .hs-editoriale main>section{margin-block:1.8rem}
+ .hs-editoriale #hs-stato{max-width:82ch}
+}
+.hs-azioni #hs-domanda{color:white}
+@media(max-width:520px){
+ :is(.hs-home,.hs-catalogo) .topbar .topbar-links{column-gap:8px;row-gap:5px}
+ .hs-home .hero-tag{font-size:.77rem;letter-spacing:0;border:0;padding:0}
+}
